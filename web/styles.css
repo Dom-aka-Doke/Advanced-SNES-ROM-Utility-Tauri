@@ -158,10 +158,19 @@ button:disabled {
   padding-right: 24px;
 }
 
+/* Button with vertical text (Scan). The vertical writing mode sits on the inner span,
+   because WebKit (macOS, Linux) ignores writing-mode on <button> elements. */
+.vertical-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
 .vertical {
+  display: inline-block;
   writing-mode: vertical-lr;
   text-orientation: upright;
-  padding: 0;
   letter-spacing: -1px;
   line-height: 15px;
 }
@@ -425,7 +434,7 @@ body.modern #btnPatch:not(:disabled) img {
   filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.8));
 }
 
-body.modern .vertical {
+body.modern .vertical-btn {
   border-radius: 7px;
 }
 
